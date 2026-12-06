@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagar (0556sagar) — Android modder, kernel tinkerer</title>
+<meta name="description" content="Sagar's portfolio: LSPosed modules, KernelSU/Magisk modules, non-GKI kernels and Android apps. Every repository from github.com/0556sagar in one place.">
+<meta name="theme-color" content="#0a0d0f">
+<meta property="og:title" content="Sagar — Android modder, kernel tinkerer">
+<meta property="og:description" content="LSPosed modules, KernelSU/Magisk modules, kernels and Android apps.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e3a40'/%3E%3Cpath d='M26 36l18 14-18 14' fill='none' stroke='%233ddc84' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 68h24' stroke='%23eaf7f5' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0d0f; --panel:#11161a; --panel2:#151b20; --line:#1f282e; --text:#d7e2e8; --muted:#7f929c;
+  --accent:#3ddc84; --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Fira Code",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(circle at 15% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 45%),
+  radial-gradient(circle at 100% 30%,rgba(80,120,255,.07),transparent 40%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.accent{color:var(--accent)}
+section{padding:72px 0}
+h2{font-family:var(--mono);font-size:1.5rem;font-weight:600;margin-bottom:6px}
+h2::before{content:"# ";color:var(--accent)}
+.sub{color:var(--muted);margin-bottom:28px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,13,15,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-family:var(--mono);font-weight:700}
+.brand span{color:var(--accent)}
+nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+nav li a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:.92rem}
+nav li a:hover{color:var(--text);background:var(--panel2)}
+.swatches{display:flex;gap:6px;margin-left:8px}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid var(--bg);outline:1px solid var(--line);cursor:pointer}
+.sw[aria-pressed=true]{outline:2px solid var(--text)}
+@media(max-width:720px){nav ul{display:none}.swatches{margin-left:auto}}
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.role{font-family:var(--mono);font-size:1.15rem;min-height:1.8em}
+.cursor{display:inline-block;width:.6ch;background:var(--accent);animation:blink 1s steps(1) infinite;margin-left:2px}
+.cursor::after{content:"\00a0"}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:52ch;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:.95rem;transition:.15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.pri{background:var(--accent);color:#04120a;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:1.6rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.8rem}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* terminal */
+.term{background:#080b0d;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#333}
+.term-bar i:nth-child(1){background:#ff5f56}.term-bar i:nth-child(2){background:#ffbd2e}.term-bar i:nth-child(3){background:#27c93f}
+.term-bar span{margin-left:8px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.term-body{font-family:var(--mono);font-size:.84rem;padding:14px;height:300px;overflow-y:auto;cursor:text;white-space:pre-wrap;word-break:break-word}
+.term-body .c{color:var(--accent)}.term-body .m{color:var(--muted)}
+.term-in{display:flex;gap:8px}
+.term-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.18s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card:hover::before{opacity:1}
+.card h3{font-family:var(--mono);font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap;word-break:break-all}
+.card p{color:var(--muted);font-size:.9rem;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+.ld{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.badge{font-size:.68rem;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.badge.fork{border-color:#3b4a7a;color:#8fa6ff}
+.badge.own{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:var(--mono);font-size:.7rem;background:var(--panel2);border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.feat .card{padding:20px;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.feat .card p{font-size:.95rem;color:#a9bac3}
+.links{display:flex;gap:14px;font-family:var(--mono);font-size:.82rem;color:var(--accent)}
+.links a:hover{text-decoration:underline}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font-family:var(--mono);font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--accent);color:#04120a;border-color:var(--accent);font-weight:700}
+.search{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;font-family:var(--mono);font-size:.85rem;min-width:200px;outline:0}
+.search:focus{border-color:var(--accent)}
+@media(max-width:600px){.search{margin-left:0;width:100%}}
+.langbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 10px;background:var(--panel)}
+.langbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:26px}
+.empty{color:var(--muted);font-family:var(--mono);padding:30px 0}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.stack .card p{flex:none}
+.heat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.heat img{min-width:720px;width:100%;display:block}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact .card{align-items:flex-start}
+.contact b{font-family:var(--mono);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* boot */
+#boot{position:fixed;inset:0;z-index:100;background:#000;color:#b8c7cf;font-family:var(--mono);font-size:.8rem;padding:24px;overflow:hidden;cursor:pointer}
+#boot .l{white-space:pre-wrap;opacity:.9}#boot .ok{color:var(--accent)}
+#boot small{position:absolute;right:16px;bottom:14px;color:#566;font-size:.72rem}
+#boot.out{opacity:0;transition:opacity .45s;pointer-events:none}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="boot" aria-hidden="true"><div id="bootlog"></div><small>tap / press any key to skip</small></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">0556<span>sagar</span>:~$</a>
+    <ul>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#repos">All repos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="swatches" id="swatches" role="group" aria-label="Accent colour"></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i class="dot"></i> boot_completed = 1</span>
+      <h1>Hi, I'm <em>Sagar</em>.<br>I mod Android.</h1>
+      <div class="role"><span id="role"></span><span class="cursor"></span></div>
+      <p class="lead">I build LSPosed modules, KernelSU / Magisk modules, non-GKI kernels and Android apps. Everything I publish on GitHub lives on this page, live from <span class="mono accent">@0556sagar</span>.</p>
+      <div class="btns">
+        <a class="btn pri" href="https://github.com/0556sagar" target="_blank" rel="noopener">GitHub profile ↗</a>
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn" href="https://instagram.com/0556_sagar" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="term" id="term" aria-label="Interactive terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>sagar@ares: ~</span></div>
+      <div class="term-body" id="tbody"></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap reveal">
+    <h2>Featured projects</h2>
+    <p class="sub">Things I actually built and maintain.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section id="repos">
+  <div class="wrap reveal">
+    <h2>Every repository</h2>
+    <p class="sub">My own projects, plus the forks I use and tweak. Stars and dates refresh live from GitHub.</p>
+    <div class="langbar" id="langbar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="bar">
+      <div class="bar" id="chips" style="margin:0"></div>
+      <input class="search" id="q" type="search" placeholder="search repos…" aria-label="Search repositories">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap reveal">
+    <h2>What I work with</h2>
+    <p class="sub">Pulled from what's in my repos.</p>
+    <div class="stack">
+      <div class="card"><h3>Android &amp; root</h3><p>LSPosed / Xposed modules, KernelSU Next and Magisk modules, systemless tweaks, WebUI for modules.</p><div class="tags"><span>Java</span><span>Kotlin</span><span>LSPosed</span><span>KernelSU</span><span>Magisk</span></div></div>
+      <div class="card"><h3>Kernel &amp; boot</h3><p>Non-GKI kernel for the POCO F3 GT (aresin), KernelSU-Next integration, boot.img unpack / repack that keeps AVB.</p><div class="tags"><span>C</span><span>Python</span><span>boot.img</span><span>AVB</span></div></div>
+      <div class="card"><h3>Automation</h3><p>GitHub Actions that build APKs and refresh ad-block lists daily, so releases don't depend on my laptop.</p><div class="tags"><span>GitHub Actions</span><span>Shell</span><span>CI/CD</span></div></div>
+      <div class="card"><h3>Learning now</h3><p>Getting deeper into C++ and Kotlin.</p><div class="tags"><span>C++</span><span>Kotlin</span><span>TypeScript</span><span>Dart</span></div></div>
+    </div>
+    <h2 style="margin-top:56px">Contribution graph</h2>
+    <p class="sub">Last year of activity on GitHub.</p>
+    <div class="heat"><img id="heat" alt="GitHub contribution graph for 0556sagar" loading="lazy"
+      src="https://ghchart.rshah.org/3ddc84/0556sagar" onerror="this.parentNode.style.display='none'"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <h2>Get in touch</h2>
+    <p class="sub">Open an issue, send a PR, or just say hi.</p>
+    <div class="contact">
+      <a class="card" href="https://github.com/0556sagar" target="_blank" rel="noopener"><b>GitHub</b><p>github.com/0556sagar<br>Issues and pull requests are welcome.</p></a>
+      <a class="card" href="https://instagram.com/0556_sagar" target="_blank" rel="noopener"><b>Instagram</b><p>@0556_sagar<br>Fastest way to reach me.</p></a>
+      <a class="card" href="https://github.com/0556sagar?tab=repositories" target="_blank" rel="noopener"><b>Repositories</b><p>Browse all repos on GitHub, sorted by latest update.</p></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Sagar · <span class="accent">0556sagar</span></span>
+    <span>Hosted free on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var U='0556sagar', BASE='https://github.com/'+U+'/';
+var HIDE=/n[i1]gg/i;               // repos with offensive names are never shown
+var LC={Java:'#b07219',Kotlin:'#A97BFF',Python:'#3572A5',C:'#8a8a8a',TypeScript:'#3178c6',Shell:'#89e051',HTML:'#e34c26',Dart:'#00B4AB'};
+
+/* ---- data (curated; refreshed from the GitHub API when reachable) ---- */
+var REPOS=[
+ {n:'RootFileHider',k:'own',l:'Java',u:'2026-12-05',feat:1,d:'LSPosed module that hides selected root files, folders and whole apps from target apps. Hidden apps report as not installed, even to direct package lookups.',t:['LSPosed','Xposed','root hiding'],rel:1},
+ {n:'Stealth-AdBlock-KSU',k:'own',l:'HTML',u:'2026-12-05',feat:1,d:'Systemless root ad blocker with anti-adblock detection bypass for KernelSU Next and Magisk, with automated daily list updates and a WebUI.',t:['KernelSU Next','Magisk','hosts','WebUI']},
+ {n:'Kernel-aresin',k:'own',l:'Python',u:'2026-11-23',feat:1,d:'POCO F3 GT (aresin) non-GKI kernel and KernelSU-Next boot.img builder.',t:['kernel','KernelSU-Next','boot.img']},
+ {n:'dns.sagar',k:'own',l:null,u:'2026-12-01',feat:1,d:'A custom DNS hostname for Android Private DNS, built on free sources.',t:['Private DNS','ad blocking']},
+ {n:'India-Village-Weather',k:'own',l:'Kotlin',u:'2026-12-01',feat:1,d:'Android weather app for Indian villages, written in Kotlin.',t:['Android','Kotlin','weather']},
+ {n:'safe-guard-parental-control',k:'own',l:'Kotlin',u:'2026-11-29',feat:1,d:'Parental control app with screen-time management, a smart app blocker and instant alerts.',t:['Android','Kotlin','parental control']},
+ {n:'Generic-API-Client',k:'own',l:'Kotlin',u:'2026-12-05',d:'Kotlin API client project.',t:['Kotlin']},
+ {n:'stream',k:'own',l:'TypeScript',u:'2026-04-15',s:1,d:'TypeScript streaming project (Apache-2.0).',t:['TypeScript']},
+ {n:'adblock-repos',k:'own',l:null,u:'2026-02-09',d:'Ad-block list sources (GPL-3.0).',t:['ad blocking']},
+ {n:'Vega-Next-ultimate',k:'own',l:null,u:'2025-12-26',s:1,d:'Vega Next build with my own tweaks.',t:['Vega']},
+ {n:'Boot',k:'own',l:null,u:'2026-12-03',d:'Boot image experiments.',t:['boot.img']},
+ {n:'Test-boot-img-yml',k:'own',l:null,u:'2026-12-03',d:'Workflow tests for building boot images.',t:['GitHub Actions']},
+ {n:'0556sagar',k:'own',l:null,u:'2026-12-03',d:'Config files for my GitHub profile.',t:['profile']},
+ {n:'HideMyDevice',k:'fork',from:'imkamaran/HideMyDevice',l:'Java',u:'2026-12-02',d:'Open-source Xposed module that spoofs device identifiers so trackers cannot see your real IDs. (MIT)',t:['Xposed','privacy']},
+ {n:'kernel_xiaomi_mt6893',k:'fork',from:'xiaomi-mt6893-dev/kernel_xiaomi_mt6893',l:'C',u:'2026-07-05',d:'Kernel source for pissarro (mt6877), agate (mt6893), ares (mt6893) and choppin (mt6891).',t:['kernel','MediaTek']},
+ {n:'YoutubePremium',k:'fork',from:'NexAlloy/NexAlloy',l:'Kotlin',u:'2026-11-28',d:'LSPosed module powered by Morphe, ReVanced and beyond.',t:['LSPosed']},
+ {n:'Whatsxposed',k:'fork',from:'Waenhancer-Dev/WaEnhancer',l:'Java',u:'2026-04-29',d:'WhatsApp tools for Android (Xposed).',t:['Xposed']},
+ {n:'Weatherapp',k:'fork',from:'ArizArmeidi/FlutterWeather',l:'Dart',u:'2026-11-24',d:'Flutter weather app.',t:['Flutter']},
+ {n:'vega-ultimate-provider',k:'fork',from:'Zenda-Cross/vega-providers',l:'TypeScript',u:'2026-03-30',d:'Vega provider collection.',t:['TypeScript']},
+ {n:'Magisk-Ad-Blocking-without-p-n',k:'fork',from:'pantsufan/Magisk-Ad-Blocking-Module',l:null,u:'2026-01-04',d:'Magisk module that blocks ads on Android.',t:['Magisk','ad blocking']},
+ {n:'VPN-Material-UI-Sample',k:'fork',from:'msddev/VPN-Material-UI-Sample',l:'Kotlin',u:'2025-12-02',d:'Sample Material UI for a VPN app.',t:['Material UI']},
+ {n:'Unpack-boot-img-',k:'fork',from:'ravindu644/Kitchen',l:'Python',u:'2025-10-19',d:'Boot image unpacker and repacker that keeps Android Verified Boot. (GPL-3.0)',t:['boot.img','AVB']},
+ {n:'EronX-Bypass-Charging-foss',k:'fork',from:'EronX01/EronX-Bypass-Charging',l:'Shell',u:'2025-06-13',d:'Bypass charging module.',t:['Shell','charging']}
+];
+
+/* ---- helpers ---- */
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function ago(iso){
+  var d=(Date.now()-new Date(iso).getTime())/864e5;
+  if(isNaN(d))return '';
+  if(d<1)return 'today'; if(d<2)return 'yesterday'; if(d<30)return Math.floor(d)+' days ago';
+  if(d<365)return Math.floor(d/30)+' mo ago'; return Math.floor(d/365)+' yr ago';
+}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('yr').textContent=new Date().getFullYear();
+
+/* ---- accent colour ---- */
+var ACC={Android:'#3ddc84',Cyan:'#35d0ff',Amber:'#ffb22e',Pink:'#ff6fb5'};
+function setAccent(name){
+  var c=ACC[name]||ACC.Android;
+  document.documentElement.style.setProperty('--accent',c);
+  $('heat').src='https://ghchart.rshah.org/'+c.slice(1)+'/'+U;
+  Array.prototype.forEach.call($('swatches').children,function(b){b.setAttribute('aria-pressed',b.title===name)});
+  store('accent',name);
+}
+Object.keys(ACC).forEach(function(n){
+  var b=el('button','sw');b.title=n;b.setAttribute('aria-label',n+' accent');b.style.background=ACC[n];
+  b.onclick=function(){setAccent(n)};$('swatches').appendChild(b);
+});
+setAccent(store('accent')||'Android');
+
+/* ---- typing roles ---- */
+(function(){
+  var roles=['Android modder','LSPosed module dev','Kernel tinkerer','KernelSU / Magisk tweaker'],i=0,j=0,del=false,out=$('role');
+  if(reduce){out.textContent=roles[0];return}
+  (function tick(){
+    var w=roles[i];j+=del?-1:1;out.textContent=w.slice(0,j);
+    var wait=del?35:70;
+    if(!del&&j===w.length){del=true;wait=1400}
+    else if(del&&j===0){del=false;i=(i+1)%roles.length;wait=300}
+    setTimeout(tick,wait);
+  })();
+})();
+
+/* ---- render ---- */
+var filter='all',query='';
+function visible(){return REPOS.filter(function(r){return !HIDE.test(r.n)})}
+function sorted(list){return list.slice().sort(function(a,b){return new Date(b.u)-new Date(a.u)})}
+function repoUrl(r){return BASE+r.n}
+
+function card(r,big){
+  var a=el('a','card');a.href=repoUrl(r);a.target='_blank';a.rel='noopener';
+  var h=el('h3',null,r.n);h.appendChild(el('span','badge '+r.k,r.k==='fork'?'fork':'mine'));a.appendChild(h);
+  a.appendChild(el('p',null,r.d||'No description yet.'));
+  if(r.k==='fork'&&r.from){var f=el('div','meta');f.appendChild(el('span',null,'↳ forked from '+r.from));a.appendChild(f)}
+  if(r.t&&r.t.length){var t=el('div','tags');r.t.forEach(function(x){t.appendChild(el('span',null,x))});a.appendChild(t)}
+  var m=el('div','meta');
+  if(r.l){var s=el('span');var d=el('i','ld');d.style.background=LC[r.l]||'#7f929c';s.appendChild(d);s.appendChild(document.createTextNode(r.l));m.appendChild(s)}
+  if(r.s)m.appendChild(el('span',null,'★ '+r.s));
+  m.appendChild(el('span',null,'updated '+ago(r.u)));
+  a.appendChild(m);
+  return a;
+}
+function renderFeatured(){
+  var box=$('feat');box.textContent='';
+  visible().filter(function(r){return r.feat}).forEach(function(r){
+    var c=card(r,true);
+    if(r.rel){var l=el('div','links');var x=el('a',null,'Download APK →');x.href=BASE+r.n+'/releases';x.target='_blank';x.rel='noopener';
+      x.onclick=function(e){e.stopPropagation()};l.appendChild(x);c.appendChild(l)}
+    box.appendChild(c);
+  });
+}
+function match(r){
+  if(filter==='mine'&&r.k!=='own')return false;
+  if(filter==='fork'&&r.k!=='fork')return false;
+  if(filter.indexOf('lang:')===0&&r.l!==filter.slice(5))return false;
+  if(query){var s=(r.n+' '+(r.d||'')+' '+(r.l||'')+' '+(r.t||[]).join(' ')+' '+(r.from||'')).toLowerCase();if(s.indexOf(query)<0)return false}
+  return true;
+}
+function renderGrid(){
+  var g=$('grid');g.textContent='';
+  var list=sorted(visible()).filter(match);
+  if(!list.length){g.appendChild(el('div','empty','$ grep: no repositories match'));return}
+  list.forEach(function(r){g.appendChild(card(r))});
+}
+function renderChips(){
+  var v=visible(),box=$('chips');box.textContent='';
+  var langs={};v.forEach(function(r){if(r.l)langs[r.l]=(langs[r.l]||0)+1});
+  var items=[['all','All '+v.length],['mine','Mine '+v.filter(function(r){return r.k==='own'}).length],['fork','Forks '+v.filter(function(r){return r.k==='fork'}).length]];
+  Object.keys(langs).sort(function(a,b){return langs[b]-langs[a]}).forEach(function(l){items.push(['lang:'+l,l+' '+langs[l]])});
+  items.forEach(function(it){
+    var b=el('button','chip',it[1]);b.setAttribute('aria-pressed',filter===it[0]);
+    b.onclick=function(){filter=it[0];renderChips();renderGrid()};box.appendChild(b);
+  });
+}
+function renderLangs(){
+  var v=visible(),langs={},tot=0;v.forEach(function(r){if(r.l){langs[r.l]=(langs[r.l]||0)+1;tot++}});
+  var bar=$('langbar'),leg=$('legend');bar.textContent='';leg.textContent='';
+  Object.keys(langs).sort(function(a,b){return langs[b]-langs[a]}).forEach(function(l){
+    var i=el('i');i.style.width=(langs[l]/tot*100)+'%';i.style.background=LC[l]||'#7f929c';i.title=l;bar.appendChild(i);
+    var s=el('span');var d=el('i','ld');d.style.background=LC[l]||'#7f929c';s.appendChild(d);s.appendChild(document.createTextNode(l+' '+Math.round(langs[l]/tot*100)+'%'));leg.appendChild(s);
+  });
+}
+function renderStats(){
+  var v=visible(),box=$('stats');box.textContent='';
+  var langs={};v.forEach(function(r){if(r.l)langs[r.l]=1});
+  var vals=[[v.length,'public repos'],[v.filter(function(r){return r.k==='own'}).length,'my projects'],[v.filter(function(r){return r.k==='fork'}).length,'forks'],[Object.keys(langs).length,'languages']];
+  vals.forEach(function(x){
+    var s=el('div','stat'),b=el('b',null,'0');s.appendChild(b);s.appendChild(el('span',null,x[1]));box.appendChild(s);
+    if(reduce){b.textContent=x[0];return}
+    var n=0,step=Math.max(1,Math.ceil(x[0]/20));
+    var iv=setInterval(function(){n=Math.min(x[0],n+step);b.textContent=n;if(n>=x[0])clearInterval(iv)},40);
+  });
+}
+function renderAll(){renderStats();renderFeatured();renderLangs();renderChips();renderGrid()}
+renderAll();
+$('q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderGrid()});
+
+/* ---- live refresh from the GitHub API (falls back silently) ---- */
+if(window.fetch){
+  fetch('https://api.github.com/users/'+U+'/repos?per_page=100&sort=pushed')
+   .then(function(r){return r.ok?r.json():Promise.reject()})
+   .then(function(list){
+     list.forEach(function(x){
+       if(HIDE.test(x.name))return;
+       var r=REPOS.filter(function(y){return y.n===x.name})[0];
+       if(!r){r={n:x.name,k:x.fork?'fork':'own',l:null,d:'',t:[]};REPOS.push(r)}
+       r.s=x.stargazers_count||0;r.l=x.language||r.l;r.u=x.pushed_at||r.u;
+       if(!r.d&&x.description)r.d=x.description;
+     });
+     renderAll();
+   }).catch(function(){});
+}
+
+/* ---- terminal ---- */
+(function(){
+  var body=$('tbody'),history=[],hi=0;
+  var P='sagar@ares:~$ ';
+  function line(t,cls){var d=el('div',cls||null,t);body.insertBefore(d,inputRow);body.scrollTop=body.scrollHeight}
+  var inputRow=el('div','term-in'),pr=el('span','c',P),inp=el('input');
+  inp.type='text';inp.setAttribute('aria-label','terminal input');inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;
+  inputRow.appendChild(pr);inputRow.appendChild(inp);body.appendChild(inputRow);
+  body.addEventListener('click',function(){inp.focus({preventScroll:true})});
+  var own=function(){return visible().filter(function(r){return r.k==='own'})};
+  var CMD={
+    help:function(){return ['commands:','  whoami   neofetch   projects   forks','  skills   contact    repo <name>','  open     clear      su']},
+    whoami:function(){return ['Sagar (0556sagar): Android modder, kernel tinkerer.','Learning C++ and Kotlin.']},
+    neofetch:function(){return ['sagar@ares','----------','Device : POCO F3 GT (aresin)','Kernel : non-GKI + KernelSU Next','Shell  : LSPosed / Magisk','Langs  : Java, Kotlin, Python, C, TS','Repos  : '+visible().length+' public']},
+    projects:function(){return sorted(own()).map(function(r){return '• '+r.n+(r.l?'  ['+r.l+']':'')})},
+    forks:function(){return sorted(visible().filter(function(r){return r.k==='fork'})).map(function(r){return '• '+r.n+'  ← '+r.from})},
+    skills:function(){return ['Android (Java, Kotlin) · LSPosed / Xposed','KernelSU Next · Magisk · boot.img / AVB','Kernel builds (C) · Python · Shell','GitHub Actions CI/CD']},
+    contact:function(){return ['github   : github.com/'+U,'instagram : @0556_sagar']},
+    open:function(){window.open('https://github.com/'+U,'_blank','noopener');return ['opening github.com/'+U+' …']},
+    su:function(){return ['su: permission denied (try Magisk 😄)']},
+    sudo:function(){return ['sagar is not in the sudoers file. This incident will be reported.']},
+    clear:function(){Array.prototype.slice.call(body.children).forEach(function(c){if(c!==inputRow)body.removeChild(c)});return []},
+    repo:function(a){
+      if(!a)return ['usage: repo <name>'];
+      var r=visible().filter(function(x){return x.n.toLowerCase()===a.toLowerCase()})[0];
+      if(!r)return ['repo: not found: '+a+' (try "projects")'];
+      window.open(repoUrl(r),'_blank','noopener');return ['opening '+r.n+' …'];
+    }
+  };
+  function run(v){
+    line(P+v,'m');
+    var p=v.trim().split(/\s+/),c=p[0].toLowerCase();
+    if(!c)return;
+    if(CMD[c]&&Object.prototype.hasOwnProperty.call(CMD,c)){CMD[c](p.slice(1).join(' ')).forEach(function(t){line(t)})}
+    else line(c+': command not found. Type "help".');
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var v=inp.value;if(v.trim()){history.push(v);hi=history.length}inp.value='';run(v)}
+    else if(e.key==='ArrowUp'&&history.length){hi=Math.max(0,hi-1);inp.value=history[hi];e.preventDefault()}
+    else if(e.key==='ArrowDown'&&history.length){hi=Math.min(history.length,hi+1);inp.value=history[hi]||'';e.preventDefault()}
+  });
+  line('Welcome! Type "help" to look around.','c');
+})();
+
+/* ---- scroll reveal ---- */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  Array.prototype.forEach.call(els,function(e){io.observe(e)});
+})();
+
+/* ---- boot intro (first visit per session) ---- */
+(function(){
+  var boot=$('boot');
+  var seen=null;try{seen=sessionStorage.getItem('booted')}catch(e){}
+  if(reduce||seen){boot.parentNode.removeChild(boot);return}
+  var lines=[
+    '[    0.000000] Booting Linux on physical CPU 0x0',
+    '[    0.000412] Kernel: sagar-ksu-next (non-GKI) aresin',
+    '[    0.012840] init: starting service \'portfolio\'…',
+    '[    0.120553] zygote: forking '+visible().length+' repositories',
+    '[    0.241008] lsposed: modules loaded',
+    '[    0.402771] selinux: permissive (just kidding)',
+    '[    0.511904] 0556sagar.github.io: boot_completed=1  OK'
+  ];
+  var log=$('bootlog'),i=0,done=false,t;
+  function finish(){
+    if(done)return;done=true;clearTimeout(t);
+    try{sessionStorage.setItem('booted','1')}catch(e){}
+    boot.classList.add('out');setTimeout(function(){if(boot.parentNode)boot.parentNode.removeChild(boot)},500);
+  }
+  (function next(){
+    if(done)return;
+    if(i>=lines.length){t=setTimeout(finish,350);return}
+    var d=el('div','l',lines[i]);if(i===lines.length-1)d.className='l ok';log.appendChild(d);i++;
+    t=setTimeout(next,170);
+  })();
+  boot.addEventListener('click',finish);
+  document.addEventListener('keydown',finish,{once:true});
+})();
+})();
+</script>
+</body>
+</html>
