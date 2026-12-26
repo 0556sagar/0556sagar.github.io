@@ -45,6 +45,19 @@ main{margin:0;padding:12px 12px 90px}
 nav{top:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;flex-direction:row;justify-content:space-around;padding:4px;border-radius:22px;box-shadow:0 4px 20px #0008}
 nav a{padding:4px 0}nav a small{display:block}
 .dash{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}}
+.tools{margin:14px 0}
+#up{position:fixed;right:16px;bottom:16px;z-index:6}
+.new{font-size:11px;background:var(--alt);color:#1c1d24;border-radius:10px;padding:2px 8px;margin-left:6px}
+.list #repos,.list #apks{grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+[data-device=desktop] nav{width:160px;align-items:stretch}
+[data-device=desktop] nav a{text-align:left;padding:8px 16px}
+[data-device=desktop] nav a small{display:inline;font-size:14px;margin-left:10px}
+[data-device=desktop] main{margin-left:188px}
+[data-device=phone] button,[data-device=phone] .btn,[data-device=phone] select,[data-device=phone] input{min-height:44px}
+[data-device=phone] .apk .btn{display:block;text-align:center}
+[data-device=phone] #up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+nav a.on{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -56,6 +69,12 @@ nav a{padding:4px 0}nav a small{display:block}
 <a href="#help" aria-label="Install help">?<small>Help</small></a>
 </nav>
 <main>
+<div class="row tools">
+<span id="device"></span>
+<button id="view">List view</button>
+<button id="csv">Export project list</button>
+<label>Accent <input type="color" id="color" value="#a98bff" style="min-width:0;flex:none;padding:2px;width:52px"></label>
+</div>
 <div class="dash" id="home">
 <section class="card"><header id="me"><h1>Sagar’s apps and code</h1></header><p id="stats"></p><header><span class="pill" id="total">0</span><p>Total downloads</p></header></section>
 <section class="card"><h3>Quick actions</h3><p id="msg" role="status">Loading from GitHub…</p><div class="row">
@@ -82,6 +101,7 @@ nav a{padding:4px 0}nav a small{display:block}
 <h2 id="help">How to install an APK</h2>
 <div class="card">Download the APK, open it, and allow “Install unknown apps” for your browser or file manager when Android asks. Turn that permission off again afterwards.</div>
 </main>
+<button id="up" aria-label="Back to top" hidden>↑</button>
 <script>
 const USER='0556sagar';
 const API='https://api.github.com';
@@ -89,6 +109,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const since=store('seen')||0;store('seen',Date.now());
 let repos=[],rel={},favs=store('favs')||[];
 
 async function get(path,raw){
@@ -118,7 +139,7 @@ function draw(){
     &&(!l||r.language==l)&&(!k||(k=='fav'?favs.includes(r.name):(k=='fork')==r.fork)))
     .sort((a,b)=>s=='name'?a.name.localeCompare(b.name):s=='stargazers_count'?b[s]-a[s]:b[s].localeCompare(a[s]));
   $('repos').innerHTML=list.map(r=>`<article class="card" data-n="${esc(r.name)}">
-    <h3><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+    <h3><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${since&&Date.parse(r.pushed_at)>since?'<span class="new">Updated</span>':''}</h3>
     <p>${esc(r.description||'No description yet.')}</p>
     <p>${esc(r.language||'Other')}, ${r.stargazers_count} stars, ${r.forks_count} forks, ${r.open_issues_count} open issues and PRs<br>Updated ${day(r.pushed_at)}${r.license?', '+esc(r.license.name):''}${r.archived?', archived':''}</p>
     <p>${(r.topics||[]).map(t=>'#'+esc(t)).join(' ')}</p>
@@ -126,6 +147,7 @@ function draw(){
       <button data-a="build">Build status</button><button data-a="releases">All releases</button>
       <button data-a="commits">Commits</button><button data-a="readme">README</button>
       <a class="btn" href="${esc(r.html_url)}/archive/refs/heads/${encodeURIComponent(r.default_branch)}.zip">Source ZIP</a>
+      <button data-a="send">Share</button>
       <button data-a="clone">Copy clone command</button>
       <a class="btn" href="${esc(r.html_url)}/issues/new" target="_blank" rel="noopener">Report a bug</a>
       ${r.homepage&&/^https:/.test(r.homepage)?`<a class="btn" href="${esc(r.homepage)}" target="_blank" rel="noopener">Website</a>`:''}
@@ -140,6 +162,7 @@ const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<
 $('repos').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;
   const card=b.closest('article'),n=card.dataset.n,a=b.dataset.a,out=card.querySelector('.out'),base=`/repos/${USER}/${n}`;
+  if(a=='send'){const url=`https://github.com/${USER}/${n}`;return navigator.share?navigator.share({title:n,url}).catch(()=>{}):copy(url,b)}
   if(a=='clone')return copy(`git clone https://github.com/${USER}/${n}.git`,b);
   if(a=='fav'){favs=favs.includes(n)?favs.filter(x=>x!=n):[...favs,n];store('favs',favs);return draw()}
   out.textContent='Loading…';
@@ -185,6 +208,42 @@ async function loadApks(){
   }).join('');
   $('apks').innerHTML=(cards||(failed?'':'<p>No APK releases yet. Attach an APK to a GitHub release and it will appear here.</p>'))+(failed?`<p>${esc(failed)}</p>`:'');
 }
+
+const views={home:'home',dl:'dl',proj:'proj',act:'act',help:'help'};
+let current='home',group='home';
+[...document.querySelector('main').children].forEach(el=>{if(el.id=='home')group='home';else if(views[el.id])group=el.id;if(!el.classList.contains('tools'))el.dataset.v=group});
+function show(){
+  const phone=document.documentElement.dataset.device=='phone';
+  document.querySelectorAll('[data-v]').forEach(el=>el.hidden=phone&&el.dataset.v!=current);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',phone&&a.hash=='#'+current));
+}
+function device(){
+  const w=innerWidth,d=w<=640?'phone':w<=1100?'tablet':'desktop';
+  document.documentElement.dataset.device=d;
+  const android=/Android/i.test(navigator.userAgent);
+  $('device').textContent=android?'Android device: APKs can be installed here':d+' view';
+  show();
+}
+addEventListener('resize',device);device();
+document.querySelector('nav').onclick=e=>{
+  const a=e.target.closest('a');
+  if(!a||document.documentElement.dataset.device!='phone')return;
+  e.preventDefault();current=a.hash.slice(1);show();scrollTo(0,0);
+};
+const layout=l=>{document.body.classList.toggle('list',l);$('view').textContent=l?'Grid view':'List view';store('list',l)};
+layout(!!store('list'));
+$('view').onclick=()=>layout(!document.body.classList.contains('list'));
+const accent=c=>{document.documentElement.style.setProperty('--acc',c);$('color').value=c;store('accent',c)};
+if(store('accent'))accent(store('accent'));
+$('color').oninput=e=>accent(e.target.value);
+$('csv').onclick=()=>{
+  const q=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+  const text=[['Name','Language','Stars','Forks','Link'],...repos.map(r=>[r.name,r.language,r.stargazers_count,r.forks_count,r.html_url])].map(x=>x.map(q).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='projects.csv';a.click();URL.revokeObjectURL(a.href);
+};
+addEventListener('scroll',()=>$('up').hidden=scrollY<400);
+$('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();current='proj';show();$('q').focus()}});
 
 (async()=>{
   try{
