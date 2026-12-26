@@ -162,19 +162,51 @@
       background: var(--bg);
       z-index: 9999;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .kernel-text {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
       color: var(--accent);
       font-family: 'JetBrains Mono', monospace;
       font-size: 24px;
       font-weight: 600;
       letter-spacing: 8px;
       text-transform: uppercase;
+      animation: kernelGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes kernelGlow {
+      0%, 100% { text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent); }
+      50% { text-shadow: 0 0 20px var(--accent), 0 0 40px #6366f1, 0 0 60px var(--accent); }
+    }
+
+    .kernel-dot {
+      display: inline-block;
+      animation: blinkDot 1s step infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .terminal-line {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+      animation: fadeInLine 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInLine {
+      to { opacity: 1; }
     }
 
     .terminal-line {
@@ -480,7 +512,9 @@
 
   <!-- Linux Boot Animation Overlay -->
   <div class="boot-animation" id="bootAnimation">
-    <div class="kernel-text">LINUX KERNEL <span id="kernelDot">.</span></div>
+    <div class="kernel-text">
+      <span class="kernel-dot">.</span> LINUX KERNEL
+    </div>
     <div class="terminal-line" id="bootLine1">Initializing system components...</div>
     <div class="terminal-line" id="bootLine2">Loading hardware drivers...</div>
     <div class="terminal-line" id="bootLine3">Starting filesystem modules...</div>
