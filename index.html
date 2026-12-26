@@ -4,85 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sagar’s apps and code</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1c1d24;--card:#292a33;--ink:#f1f1f6;--mute:#9a9cab;--line:#3c3e4a;--acc:#a98bff;--alt:#f08078;--on:#17122b;color-scheme:dark}
-:root[data-theme=light]{--bg:#eeeef4;--card:#fff;--ink:#202129;--mute:#62647a;--line:#d8d9e3;--acc:#6a45d9;--alt:#c2463e;--on:#fff;color-scheme:light}
+:root{--side:#222225;--bg:#e2e2e2;--card:#fff;--ink:#161618;--mute:#6b6b72;--line:#ececef;--acc:#bcb0f5;--lime:#dcf263;--alt:var(--lime);--on:#161618;color-scheme:light}
+:root[data-theme=dark]{--bg:#151517;--card:#27272b;--ink:#f3f3f5;--mute:#a2a2ab;--line:#3a3a40;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:14px}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Noto Sans',system-ui,sans-serif}
-main{margin-left:84px;padding:18px;max-width:1280px}
-nav{position:fixed;left:14px;top:14px;bottom:14px;width:56px;background:var(--card);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;z-index:5}
-nav a{color:var(--mute);text-decoration:none;text-align:center;font-size:20px;width:100%;padding:8px 0}
-nav a small{display:none;font-size:11px}nav a:hover,nav a:focus{color:var(--acc)}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2;margin:0}
-h1{font-size:22px}h2{font-size:18px;margin:26px 0 12px}h3{font-size:16px}a{color:var(--acc)}
-.dash{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:var(--card);border-radius:10px;padding:16px;min-width:0;overflow-wrap:anywhere;box-shadow:0 8px 22px #0003}
-.card p{margin:8px 0;color:var(--mute)}
-header{text-align:center}header img{width:64px;height:64px;border-radius:50%}
-#stats{font-size:12px}
-.pill{display:inline-block;border:1px solid var(--acc);border-radius:30px;padding:6px 24px;font-size:20px;font-weight:600}
-.wide{grid-column:span 2}
-.donuts{display:flex;justify-content:space-around;text-align:center;margin-top:12px}
-.donut{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 55%,#0000 56%),conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0);font-weight:600;margin:auto}
-.track{height:7px;background:var(--line);border-radius:4px;margin:3px 0 10px}.track i{display:block;height:100%;border-radius:4px;background:var(--acc)}
-.track.b i{background:var(--alt)}
-.chart{display:flex;gap:10px;height:170px;align-items:stretch;margin-top:12px}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;text-align:center;font-size:11px;color:var(--mute)}
-.bars{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px}.bars i{width:11px;background:var(--acc)}.bars i+i{background:var(--alt)}
-.col span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body{margin:0;background:var(--side);color:var(--ink);font:14px/1.5 Poppins,system-ui,sans-serif}
+main{margin:10px 10px 10px 84px;padding:20px;background:var(--bg);border-radius:24px;min-height:calc(100vh - 20px)}
+h1,h2,h3{font-weight:500;line-height:1.2;margin:0}h1{font-size:34px}h2{font-size:20px;margin:26px 0 12px}h3{font-size:15px}a{color:inherit}
+nav{position:fixed;left:10px;top:10px;bottom:10px;width:64px;display:flex;flex-direction:column;gap:6px;padding:8px 0;z-index:5}
+nav a{color:#d5d5da;text-decoration:none;text-align:center;padding:9px 0;border-radius:30px}nav a small{display:none}
+nav a:hover,nav a.on{background:#fff;color:#161618}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.card{background:var(--card);border-radius:20px;padding:16px;min-width:0;overflow-wrap:anywhere}.card p{margin:8px 0;color:var(--mute)}
+.top{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+#me{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mute)}#me img{width:44px;height:44px;border-radius:50%}#me h1{font-size:15px;color:var(--ink)}
+.dash{display:grid;gap:12px;grid-template-columns:1.3fr 1fr 1fr;margin-top:12px;align-items:start}
+.stack{display:grid;gap:12px}.big{font-size:34px;line-height:1.1}.big small{font-size:12px;color:var(--mute);margin-left:4px}
+.tall{grid-row:span 2}.wide{grid-column:span 2}
+.bubbles{position:relative;height:200px;margin:8px auto;max-width:270px;color:#161618}
+.bubbles div{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-size:10px;padding:6px}.bubbles b{font-size:26px;font-weight:500}
+.bubbles div:nth-child(1){width:145px;height:145px;left:0;top:0;background:var(--acc)}
+.bubbles div:nth-child(2){width:130px;height:130px;right:0;top:16px;background:#222225;color:#fff}
+.bubbles div:nth-child(3){width:96px;height:96px;left:88px;bottom:0;background:var(--lime);border:2px solid var(--card)}
+.track{height:11px;background:var(--line);border-radius:9px;margin:2px 0 10px}.track i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.dots{display:flex;gap:5px;justify-content:space-between;align-items:flex-end;height:110px}.dots span{display:flex;flex-direction:column-reverse;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.dark{background:#222225;color:#fff}
+.chart{display:flex;gap:8px;height:170px;margin-top:12px}.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:11px;color:#a2a2ab}
+.col i{width:100%;max-width:26px;border-radius:20px;background:repeating-linear-gradient(45deg,#3b3b40 0 3px,#2d2d31 3px 6px);min-height:8px}.col.best i{background:var(--lime)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,.btn,input,select{font:inherit;padding:7px 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;max-width:100%}
-.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
-input{flex:1;min-width:180px;cursor:text}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.apk{background:linear-gradient(135deg,var(--card) 55%,#a98bff40)}
-pre{white-space:pre-wrap;max-height:300px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;font-size:12px}
-#msg{color:var(--mute)}
-@media(max-width:900px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){
-main{margin:0;padding:12px 12px 90px}
-nav{top:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;flex-direction:row;justify-content:space-around;padding:4px;border-radius:22px;box-shadow:0 4px 20px #0008}
-nav a{padding:4px 0}nav a small{display:block}
-.dash{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}}
-.tools{margin:14px 0}
-#up{position:fixed;right:16px;bottom:16px;z-index:6}
-.new{font-size:11px;background:var(--alt);color:#1c1d24;border-radius:10px;padding:2px 8px;margin-left:6px}
+button,.btn,input,select{font:inherit;font-size:13px;padding:9px 15px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;max-width:100%}
+.main{background:var(--lime);color:#161618;border-color:var(--lime);font-weight:600}
+input{flex:1;min-width:160px;cursor:text}label{display:flex;gap:8px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.promo{background:var(--lime);color:#161618;border-radius:20px;padding:14px;margin-top:auto;display:none;overflow-wrap:anywhere}.promo .btn{display:block;background:#222225;color:#fff;text-align:center;border:0;margin-top:8px}
+pre{white-space:pre-wrap;max-height:300px;overflow:auto;border-top:1px solid var(--line);font-size:12px}
+.new{font-size:11px;background:var(--lime);color:#161618;border-radius:10px;padding:2px 8px;margin-left:6px}
 .list #repos,.list #apks{grid-template-columns:minmax(0,1fr)}
-[hidden]{display:none!important}
-[data-device=desktop] nav{width:160px;align-items:stretch}
-[data-device=desktop] nav a{text-align:left;padding:8px 16px}
-[data-device=desktop] nav a small{display:inline;font-size:14px;margin-left:10px}
-[data-device=desktop] main{margin-left:188px}
-[data-device=phone] button,[data-device=phone] .btn,[data-device=phone] select,[data-device=phone] input{min-height:44px}
-[data-device=phone] .apk .btn{display:block;text-align:center}
-[data-device=phone] #up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-nav a.on{color:var(--acc)}
+#up{position:fixed;right:18px;bottom:18px;z-index:6}[hidden]{display:none!important}
+[data-device=desktop] nav{width:200px}[data-device=desktop] nav a{text-align:left;padding:10px 18px}[data-device=desktop] nav a small{display:inline;font-size:14px;margin-left:12px}
+[data-device=desktop] main{margin-left:220px}[data-device=desktop] .promo{display:block}
+[data-device=tablet] .dash{grid-template-columns:1fr 1fr}[data-device=tablet] .wide{grid-column:1/-1}[data-device=tablet] .tall{grid-row:auto}
+[data-device=phone] main{margin:0;padding:12px 10px calc(86px + env(safe-area-inset-bottom,0px));border-radius:0 0 24px 24px}
+[data-device=phone] h1{font-size:26px}[data-device=phone] .dash{grid-template-columns:minmax(0,1fr)}[data-device=phone] .wide,[data-device=phone] .tall{grid-column:auto;grid-row:auto}
+[data-device=phone] nav{left:0;right:0;top:auto;bottom:0;width:auto;flex-direction:row;background:var(--side);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+[data-device=phone] nav a{flex:1;padding:5px 0}[data-device=phone] nav a small{display:block;font-size:10px}
+[data-device=phone] .card .row{display:grid;grid-template-columns:1fr 1fr}[data-device=phone] #q{grid-column:1/-1}
+[data-device=phone] .apk .btn{display:block;text-align:center}[data-device=phone] #up{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
 <nav aria-label="Sections">
-<a href="#home" aria-label="Dashboard">⌂<small>Home</small></a>
-<a href="#dl" aria-label="Downloads">⬇<small>APKs</small></a>
-<a href="#proj" aria-label="Projects">▦<small>Projects</small></a>
-<a href="#act" aria-label="Activity">⚡<small>Activity</small></a>
-<a href="#help" aria-label="Install help">?<small>Help</small></a>
+<a href="#home" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><small>Home</small></a>
+<a href="#dl" aria-label="Downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M5 21h14"/></svg><small>APKs</small></a>
+<a href="#proj" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><small>Projects</small></a>
+<a href="#act" aria-label="Activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><small>Activity</small></a>
+<a href="#help" aria-label="Install help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01"/></svg><small>Help</small></a>
+<div class="promo" id="promo"><b>Latest APK</b><div>Waiting for releases…</div></div>
 </nav>
 <main>
-<div class="row tools">
-<span id="device"></span>
+<div id="home">
+<div class="top"><header id="me"><h1>Sagar</h1></header><input id="hs" type="search" placeholder="Search projects…" aria-label="Search projects" style="flex:0 1 300px"></div>
+<h1 style="margin-top:14px">GitHub Overview</h1>
+<div class="dash">
+<section class="card tall"><h3>Downloads</h3><div class="big"><span id="total">0</span><small>all releases</small></div><div class="bubbles" id="bubbles"></div><div id="langs"></div></section>
+<div class="stack" id="stats"></div>
+<section class="card"><h3>Updates</h3><div class="big"><span id="upd">0</span><small>repos, last 12 months</small></div><div class="dots" id="dots"></div></section>
+<section class="card dark wide"><h3>Projects created per month</h3><div class="chart" id="chart"></div></section>
+<section class="card wide"><h3>Quick actions</h3><p id="msg" role="status">Loading from GitHub…</p><div class="row">
+<a class="btn main" id="gh" target="_blank" rel="noopener">Open GitHub profile</a><button id="theme">Change theme</button><button id="share">Copy page link</button><button id="refresh">Refresh data</button>
 <button id="view">List view</button>
 <button id="csv">Export project list</button>
-<label>Accent <input type="color" id="color" value="#a98bff" style="min-width:0;flex:none;padding:2px;width:52px"></label>
-</div>
-<div class="dash" id="home">
-<section class="card"><header id="me"><h1>Sagar’s apps and code</h1></header><p id="stats"></p><header><span class="pill" id="total">0</span><p>Total downloads</p></header></section>
-<section class="card"><h3>Quick actions</h3><p id="msg" role="status">Loading from GitHub…</p><div class="row">
-<a class="btn main" id="gh" target="_blank" rel="noopener">Open GitHub profile</a><button id="theme">Change theme</button><button id="share">Copy page link</button><button id="refresh">Refresh data</button></div></section>
-<section class="card"><h3>Project share</h3><div class="donuts" id="donuts"></div></section>
-<section class="card"><h3>Top downloads</h3><div id="top"><p>Waiting for releases…</p></div></section>
-<section class="card wide"><h3>Stars and forks</h3><div class="chart" id="chart"></div></section>
-</div>
+<label>Accent <input type="color" id="color" value="#bcb0f5" style="min-width:0;flex:none;padding:2px;width:52px"></label>
+</div><p id="device"></p></section>
+</div></div>
 <h2 id="dl">Download APKs</h2>
 <div class="grid" id="apks"><p>Checking releases…</p></div>
 
@@ -125,8 +120,8 @@ async function get(path,raw){
   return d;
 }
 
-function theme(t){document.documentElement.dataset.theme=t;store('theme',t)}
-theme(store('theme')||'dark');
+function theme(t){document.documentElement.dataset.theme=t;store('theme2',t)}
+theme(store('theme2')||'light');
 $('theme').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
 const copy=(text,btn)=>navigator.clipboard.writeText(text).then(()=>btn.textContent='Copied',()=>btn.textContent='Copy failed');
 $('share').onclick=e=>copy(location.href,e.target);
@@ -181,17 +176,21 @@ $('repos').onclick=async e=>{
 };
 
 function dash(){
-  const n=repos.length||1,pct=f=>Math.round(repos.filter(f).length*100/n);
-  $('donuts').innerHTML=[['My own',pct(r=>!r.fork),'--acc'],['Forks',pct(r=>r.fork),'--alt']].map(([t,v,c])=>`<div><div class="donut" style="--v:${v};--c:var(${c})">${v}%</div>${t}</div>`).join('');
-  const best=[...repos].sort((a,b)=>b.stargazers_count+b.forks_count-a.stargazers_count-a.forks_count).slice(0,6);
-  const max=Math.max(1,...best.flatMap(r=>[r.stargazers_count,r.forks_count]));
-  $('chart').innerHTML=best.map(r=>`<div class="col" title="${esc(r.name)}: ${r.stargazers_count} stars, ${r.forks_count} forks"><div class="bars"><i style="height:${r.stargazers_count*100/max}%"></i><i style="height:${r.forks_count*100/max}%"></i></div><span>${esc(r.name)}</span></div>`).join('');
+  const now=new Date(),months=[...Array(12)].map((_,i)=>new Date(now.getFullYear(),now.getMonth()-11+i,1));
+  const count=k=>months.map(m=>repos.filter(r=>{const d=new Date(r[k]);return d.getMonth()==m.getMonth()&&d.getFullYear()==m.getFullYear()}).length);
+  const made=count('created_at'),push=count('pushed_at'),max=Math.max(1,...made),pm=Math.max(1,...push);
+  $('upd').textContent=push.reduce((a,b)=>a+b,0);
+  $('dots').innerHTML=push.map((v,i)=>`<span title="${months[i].toLocaleString('en',{month:'short'})}: ${v}">${'<i></i>'.repeat(v?Math.ceil(v*7/pm):0)||'<i style="opacity:.2"></i>'}</span>`).join('');
+  $('chart').innerHTML=made.map((v,i)=>`<div class="col ${v==max?'best':''}" title="${v} projects"><span>${v}</span><i style="height:${v*75/max}%"></i>${months[i].toLocaleString('en',{month:'narrow'})}</div>`).join('');
+  const l={};repos.forEach(r=>{if(r.language)l[r.language]=(l[r.language]||0)+1});
+  $('langs').innerHTML=Object.entries(l).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>{const p=Math.round(v*100/repos.length);return `<div class="top"><b class="big">${p}<small>%</small></b>${esc(k)}</div><div class="track"><i style="width:${p}%"></i></div>`}).join('');
 }
 function dashDownloads(){
   const d=Object.entries(rel).map(([k,l])=>[k,assets(l).reduce((s,f)=>s+f.download_count,0)]).sort((a,b)=>b[1]-a[1]);
   $('total').textContent=d.reduce((s,x)=>s+x[1],0);
-  const max=Math.max(1,...d.map(x=>x[1]));
-  $('top').innerHTML=d.filter(x=>x[1]).slice(0,4).map(([k,v],i)=>`<div>${esc(k)}: ${v}</div><div class="track ${i%2?'b':''}"><i style="width:${v*100/max}%"></i></div>`).join('')||'<p>No downloads to show yet.</p>';
+  $('bubbles').innerHTML=d.filter(x=>x[1]).slice(0,3).map(([k,v])=>`<div><b>${v}</b>${esc(k)}</div>`).join('');
+  const apk=Object.entries(rel).flatMap(([n,l])=>l.filter(x=>!x.draft).flatMap(x=>x.assets.filter(f=>/\.apk$/i.test(f.name)).map(f=>({n,f,t:x.published_at})))).sort((a,b)=>b.t.localeCompare(a.t))[0];
+  if(apk)$('promo').innerHTML=`<b>Latest APK</b><div>${esc(apk.n)}</div><a class="btn" href="${esc(apk.f.browser_download_url)}">Download</a>`;
 }
 async function loadApks(){
   let failed='';
@@ -242,6 +241,8 @@ $('csv').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='projects.csv';a.click();URL.revokeObjectURL(a.href);
 };
 addEventListener('scroll',()=>$('up').hidden=scrollY<400);
+$('hs').oninput=e=>{$('q').value=e.target.value;draw()};
+$('hs').onkeydown=e=>{if(e.key=='Enter'){current='proj';show();$('proj').scrollIntoView()}};
 $('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();current='proj';show();$('q').focus()}});
 
@@ -251,7 +252,7 @@ addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT/.test(e.target.tagN
     repos=await get(`/users/${USER}/repos?per_page=100&sort=pushed`);
     $('me').innerHTML=`<img src="${esc(u.avatar_url)}" alt=""><div><h1>${esc(u.name||'Sagar')}’s apps and code</h1><div>${esc(u.bio||'Android apps, mods and tools')}</div></div>`;
     const sum=k=>repos.reduce((s,r)=>s+r[k],0);
-    $('stats').textContent=`${repos.length} projects, ${sum('stargazers_count')} stars, ${sum('forks_count')} forks, ${u.followers} followers`;
+    $('stats').innerHTML=[['Projects',repos.length],['Stars',sum('stargazers_count')],['Followers',u.followers]].map(([t,v])=>`<section class="card"><h3>${t}</h3><div class="big">${v}</div></section>`).join('');
     [...new Set(repos.map(r=>r.language).filter(Boolean))].sort().forEach(l=>$('lang').add(new Option(l)));
     $('msg').textContent='';
     draw();dash();
