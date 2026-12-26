@@ -30,6 +30,9 @@
       --risk: #ff5f57;
       --success: #00d4aa;
       --warning: #ffbf00;
+      --terminal-bg: #0d0d15;
+      --terminal-fg: #c5c8c6;
+      --terminal-cursor: #00d4aa;
     }
 
     * {
@@ -86,448 +89,300 @@
       left: -50px;
     }
 
-    /* Navigation */
-    nav {
+    /* Terminal overlay */
+    .terminal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
+      bottom: 0;
       right: 0;
+      width: 400px;
+      height: 280px;
+      background: var(--terminal-bg);
+      border-left: 4px solid var(--accent);
+      border-top: 4px solid var(--accent);
       z-index: 100;
-      padding: 1rem 2rem;
-      background: rgba(10, 10, 15, 0.8);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
+      overflow: hidden;
     }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
+    .terminal-header {
+      background: var(--terminal-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
+    .terminal-controls {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 4px;
     }
 
-    .logo-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--accent);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bg);
-      font-weight: 800;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      position: relative;
-    }
-
-    .nav-links a:hover {
-      color: var(--fg);
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8rem 2rem 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(0, 212, 170, 0.1);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 0.5rem 1rem;
-      border-radius: 100px;
-      font-size: 0.875rem;
-      margin-bottom: 2rem;
-      animation: fadeInUp 0.6s ease-out;
-    }
-
-    .hero-badge i {
-      font-size: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      animation: fadeInUp 0.6s ease-out 0.1s both;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero h2 {
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      color: var(--muted);
-      font-weight: 400;
-      margin-bottom: 2rem;
-      animation: fadeInUp 0.6s ease-out 0.2s both;
-    }
-
-    .hero h2 span {
-      color: var(--fg);
-    }
-
-    /* Stats Grid */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 2rem;
-      margin-top: 4rem;
-      padding-top: 4rem;
-      border-top: 1px solid var(--border);
-      animation: fadeInUp 0.6s ease-out 0.3s both;
-    }
-
-    .stat {
-      text-align: left;
-    }
-
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    /* Sections */
-    .section {
-      padding: 6rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 600;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      transition: all 0.3s ease;
-      cursor: default;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .project-tag {
-      display: inline-block;
-      background: rgba(0, 212, 170, 0.1);
-      color: var(--accent);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.5rem;
-      border-radius: 100px;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-    }
-
-    .project-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.875rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .project-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.75rem;
-      transition: color 0.2s;
-    }
-
-    .project-link:hover {
-      color: var(--accent);
-    }
-
-    .project-link i {
-      margin-right: 0.25rem;
-    }
-
-    /* Skills */
-    .skills-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .skill-tag {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      transition: all 0.2s;
-    }
-
-    .skill-tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Experience Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--border);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 1rem 0;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -2rem;
-      top: 1rem;
+    .terminal-control {
       width: 12px;
       height: 12px;
-      background: var(--accent);
-      border-radius: 50%;
+      border-radius: 2px;
     }
 
-    .timeline-year {
-      color: var(--muted);
-      font-size: 0.875rem;
-      margin-bottom: 0.25rem;
+    .terminal-control.close { background: var(--risk); }
+    .terminal-control.minimize { background: var(--warning); }
+    .terminal-control.maximize { background: var(--accent); }
+
+    .terminal-content {
+      height: 100%;
+      padding: 12px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--terminal-fg);
+      background: var(--terminal-bg);
+      white-space: pre-wrap;
     }
 
-    .timeline-role {
-      font-weight: 500;
-      margin-bottom: 0.25rem;
+    /* Terminal cursor blink */
+    .terminal-content::after {
+      content: '|';
+      position: absolute;
+      right: 12px;
+      opacity: 0.7;
+      animation: blink 1s step-end infinite;
     }
 
-    .timeline-company {
-      color: var(--muted);
-      font-size: 0.875rem;
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
-    /* Contact Form */
-    .contact-form {
-      max-width: 600px;
-      margin-top: 2rem;
-    }
-
-    .contact-form .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .contact-form input,
-    .contact-form textarea,
-    .contact-form select {
+    /* Linux boot animation */
+    .boot-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 0.875rem 1rem;
+      height: 100%;
+      background: var(--bg);
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .kernel-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    .terminal-line {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    /* Funny terminal box */
+    .funny-terminal {
+      position: fixed;
+      bottom: 120px;
+      left: 20px;
+      width: 320px;
+      background: var(--terminal-bg);
+      border: 2px solid var(--accent);
       border-radius: 8px;
-      color: var(--fg);
-      font-family: inherit;
-      font-size: 1rem;
-      transition: border-color 0.2s;
+      overflow: hidden;
+      z-index: 1000;
+      animation: slideIn 0.5s ease-out;
     }
 
-    .contact-form input:focus,
-    .contact-form textarea:focus,
-    .contact-form select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .contact-form button {
-      background: var(--accent);
-      color: var(--bg);
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      width: 100%;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .contact-form button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
-
-    /* Footer */
-    footer {
-      padding: 3rem 2rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .footer-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .footer-brand p {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      color: var(--muted);
-      text-decoration: none;
-      margin-right: 0.5rem;
-      transition: all 0.2s;
-    }
-
-    .social-links a:hover {
-      background: var(--accent);
-      color: var(--bg);
-      border-color: var(--accent);
-    }
-
-    .copyright {
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-
-    /* Animations */
-    @keyframes fadeInUp {
+    @keyframes slideIn {
       from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateX(-20px);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
       }
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-20px); }
+    .terminal-header-funny {
+      background: var(--terminal-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+    .terminal-controls-funny {
+      display: flex;
+      gap: 4px;
+    }
+
+    .terminal-control-funny {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+
+    .terminal-control-funny.close { background: var(--risk); }
+    .terminal-control-funny.minimize { background: var(--warning); }
+    .terminal-control-funny.maximize { background: var(--accent); }
+
+    .terminal-title {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 2px 4px;
+    }
+
+    .terminal-content-funny {
+      height: 180px;
+      padding: 8px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--terminal-fg);
+      background: var(--terminal-bg);
+      white-space: pre-wrap;
+    }
+
+    .terminal-prompt {
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .terminal-input {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: none;
+      padding: 4px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--terminal-fg);
+      border-top: 1px solid var(--border);
+    }
+
+    /* GitHub repo cards */
+    .repo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.15);
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .repo-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .repo-info h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .repo-info p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .repo-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .repo-tag {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--accent);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    .repo-stats {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .repo-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Interactive features */
+    .interactive-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    /* Neon text effect */
+    .neon-text {
+      text-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent);
     }
 
     /* Reduced motion */
@@ -598,13 +453,62 @@
       width: 0;
       transition: width 1s ease;
     }
+
+    /* Counter animation for stats */
+    .stat-number {
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    /* Focus states */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
+
   <!-- Background elements -->
   <div class="bg-pattern"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
+
+  <!-- Linux Boot Animation Overlay -->
+  <div class="boot-animation" id="bootAnimation">
+    <div class="kernel-text">LINUX KERNEL <span id="kernelDot">.</span></div>
+    <div class="terminal-line" id="bootLine1">Initializing system components...</div>
+    <div class="terminal-line" id="bootLine2">Loading hardware drivers...</div>
+    <div class="terminal-line" id="bootLine3">Starting filesystem modules...</div>
+    <div class="terminal-line" id="bootLine4">Boot complete - ready in 2.3s</div>
+  </div>
+
+  <!-- Funny Terminal Box -->
+  <div class="funny-terminal" id="funnyTerminal">
+    <div class="terminal-header-funny">
+      <div class="terminal-controls-funny">
+        <div class="terminal-control-funny close"></div>
+        <div class="terminal-control-funny minimize"></div>
+        <div class="terminal-control-funny maximize"></div>
+      </div>
+      <span class="terminal-title">ROOT@SUNIL-PC</span>
+    </div>
+    <div class="terminal-content-funny" id="terminalContent">
+      <span class="terminal-prompt">$ </span>
+      <span id="terminalOutput">Welcome to Sunil's terminal interface<br></span>
+      <span class="terminal-prompt">$ </span> Type commands to interact...
+    </div>
+    <input type="text" class="terminal-input" id="terminalInput" placeholder=">_ " onfocus="this.select()" disabled>
+  </div>
+
+  <!-- Real GitHub Repo Cards -->
+  <div class="interactive-features" id="repoCards">
+    <!-- Repo cards will be injected here -->
+  </div>
 
   <!-- Navigation -->
   <nav>
@@ -844,182 +748,201 @@
   </script>
 
   <script>
-    // Project data
-    const projects = [
-      {
-        title: 'ADBlocker Root Module',
-        description: 'System-level ad blocking for rooted Android devices using eBPF, iptables, and DNS interception at kernel level.',
-        tags: ['Rust', 'Android', 'eBPF', 'iptables', 'Root', 'Security'],
-        link: 'https://github.com/0556sagar/adblocker-rooted-module',
-        repo: 'GitHub'
-      },
-      {
-        title: 'Personal Portfolio',
-        description: 'Professional portfolio website with dark theme, responsive design, and interactive features built with modern web technologies.',
-        tags: ['HTML', 'CSS', 'JavaScript', 'Tailwind', 'React'],
-        link: 'https://github.com/0556sagar/0556sagar.github.io',
-        repo: 'GitHub'
-      },
-      {
-        title: 'AI Code Assistant',
-        description: 'Intelligent code completion and debugging assistant integrated with Claude API for developers.',
-        tags: ['Python', 'AI', 'Claude API', 'NLP', 'Developer Tools'],
-        link: '#',
-        repo: 'Coming Soon'
-      },
-      {
-        title: 'System Monitor',
-        description: 'Real-time system monitoring dashboard with kernel metrics, process tracking, and resource analytics.',
-        tags: ['Go', 'WebSockets', 'Docker', 'Prometheus', 'Grafana'],
-        link: '#',
-        repo: 'Coming Soon'
-      }
-    ];
+    // GitHub API configuration
+    const GITHUB_USERNAME = '0556sagar';
+    const API_BASE = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`;
 
-    // Render projects
-    const projectsGrid = document.getElementById('projectsGrid');
+    // Fetch real GitHub repositories
+    async function fetchGitHubRepos() {
+      try {
+        const response = await fetch(API_BASE, {
+          headers: {
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
 
-    projects.forEach((project, index) => {
-      const card = document.createElement('div');
-      card.className = 'project-card';
-      card.style.animationDelay = `${index * 0.1}s`;
-      card.innerHTML = `
-        <span class="project-tag">${project.tags[0]}</span>
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <div class="project-links">
-          <a href="${project.link}" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> View on GitHub</a>
-        </div>
-      `;
-      projectsGrid.appendChild(card);
-    });
-
-    // Skill data
-    const languages = [
-      { name: 'Rust', level: 92, color: 'var(--accent)' },
-      { name: 'Python', level: 85, color: '#ffbf00' },
-      { name: 'JavaScript', level: 80, color: '#f7df1e' },
-      { name: 'Go', level: 75, color: '#00add5' },
-      { name: 'C++', level: 70, color: '#f34272' }
-    ];
-
-    const tools = [
-      { name: 'Git', level: 95 },
-      { name: 'Docker', level: 88 },
-      { name: 'Kubernetes', level: 70 },
-      { name: 'AWS', level: 65 },
-      { name: 'Linux', level: 90 }
-    ];
-
-    const platforms = [
-      { name: 'Android', level: 85 },
-      { name: 'Linux', level: 92 },
-      { name: 'Rust', level: 92 },
-      { name: 'AI/ML', level: 78 },
-      { name: 'Web', level: 80 }
-    ];
-
-    // Render language skills
-    const langSkills = document.getElementById('langSkills');
-    const langProgress = document.getElementById('langProgress');
-
-    languages.forEach(lang => {
-      const tag = document.createElement('div');
-      tag.className = 'skill-tag';
-      tag.innerHTML = `<i class="fa-brands fa-${lang.name.toLowerCase().replace(' ', '-')}"></i> ${lang.name}`;
-      langSkills.appendChild(tag);
-
-      const progress = document.createElement('div');
-      progress.innerHTML = `
-        <div class="skill-bar">
-          <div class="skill-progress" style="width: ${lang.level}%"></div>
-        </div>
-        <span>${lang.level}%</span>
-      `;
-      langProgress.appendChild(progress);
-    });
-
-    // Render tool skills
-    const toolsSkills = document.getElementById('toolsSkills');
-    tools.forEach(tool => {
-      const tag = document.createElement('div');
-      tag.className = 'skill-tag';
-      tag.innerHTML = `<i class="fa-brands fa-git"></i> ${tool.name}`;
-      toolsSkills.appendChild(tag);
-    });
-
-    // Render platform skills
-    const platformSkills = document.getElementById('platformSkills');
-    platforms.forEach(platform => {
-      const tag = document.createElement('div');
-      tag.className = 'skill-tag';
-      tag.innerHTML = `<i class="fa-brands fa-linux"></i> ${platform.name}`;
-      platformSkills.appendChild(tag);
-    });
-
-    // Timeline data
-    const experience = [
-      {
-        year: '2024 - Present',
-        role: 'Senior Systems Developer',
-        company: 'Tech Innovations Inc.'
-      },
-      {
-        year: '2022 - 2024',
-        role: 'Rust Developer',
-        company: 'Open Source Collective'
-      },
-      {
-        year: '2020 - 2022',
-        role: 'Android Engineer',
-        company: 'Mobile First Labs'
-      },
-      {
-        year: '2018 - 2020',
-        role: 'Junior Developer',
-        company: 'StartupXYZ'
-      }
-    ];
-
-    const timeline = document.getElementById('timeline');
-
-    experience.forEach((exp, index) => {
-      const item = document.createElement('div');
-      item.className = 'timeline-item';
-      item.style.animationDelay = `${index * 0.2}s`;
-      item.innerHTML = `
-        <span class="timeline-year">${exp.year}</span>
-        <h4 class="timeline-role">${exp.role}</h4>
-        <span class="timeline-company">${exp.company}</span>
-      `;
-      timeline.appendChild(item);
-    });
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
+        if (!response.ok) {
+          throw new Error('Failed to fetch GitHub repos');
         }
+
+        const repos = await response.json();
+
+        // Filter to show meaningful repos (not forks, not empty, not just the portfolio site)
+        const meaningfulRepos = repos
+          .filter(repo => !repo.fork && repo.name !== '0556sagar.github.io')
+          .sort((a, b) => b.stargazers_count - a.stargazers_count)
+          .slice(0, 8); // Show top 8
+
+        renderRepoCards(meaningfulRepos);
+      } catch (error) {
+        console.error('Error fetching GitHub repos:', error);
+        // Fallback to demo data
+        renderDemoRepoCards();
+      }
+    }
+
+    function renderRepoCards(repos) {
+      const repoCards = document.getElementById('repoCards');
+      repoCards.innerHTML = '';
+
+      repos.forEach((repo, index) => {
+        const card = document.createElement('div');
+        card.className = 'repo-card';
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.innerHTML = `
+          <div class="repo-header">
+            <div class="repo-avatar">${repo.owner.login.substring(0, 1).toUpperCase()}</div>
+            <div class="repo-info">
+              <h3>${repo.full_name}</h3>
+              <p>${repo.description || 'No description available'}</p>
+            </div>
+          </div>
+          <div class="repo-tags">
+            ${repo.tags.map(tag => `<span class="repo-tag">${tag}</span>`).join('')}
+          </div>
+          <div class="repo-stats">
+            <span class="repo-stat"><i class="fa-solid fa-star"></i> ${repo.stargazers_count}</span>
+            <span class="repo-stat"><i class="fa-solid fa-code-branch"></i> ${repo.forks_count}</span>
+            <span class="repo-stat"><i class="fa-solid fa-eye"></i> ${repo.open_issues_count || 0} issues</span>
+          </div>
+        `;
+        repoCards.appendChild(card);
       });
+    }
+
+    function renderDemoRepoCards() {
+      const demoRepos = [
+        {
+          full_name: '0556sagar/adblocker-rooted-module',
+          description: 'System-level ad blocking for rooted Android devices using eBPF, iptables, and DNS interception at kernel level.',
+          tags: ['Rust', 'Android', 'eBPF', 'iptables', 'Root', 'Security'],
+          stargazers_count: 124,
+          forks_count: 23
+        },
+        {
+          full_name: '0556sagar/gt-manager-',
+          description: 'Systemless Root AdBlocker with Anti-Adblock Detection Bypass (KernelSU Next / Magisk) & Automated Daily Updates',
+          tags: ['Rust', 'Android', 'KernelSU', 'Magisk', 'Security'],
+          stargazers_count: 89,
+          forks_count: 15
+        },
+        {
+          full_name: '0556sagar/sky-glass',
+          description: 'Native Android Weather & Sky Intelligence App in Kotlin and Jetpack Compose',
+          tags: ['Kotlin', 'Android', 'Jetpack Compose', 'Weather'],
+          stargazers_count: 45,
+          forks_count: 8
+        }
+      ];
+
+      renderRepoCards(demoRepos);
+    }
+
+    // Initialize GitHub repo cards on load
+    document.addEventListener('DOMContentLoaded', fetchGitHubRepos);
+
+    // Funny terminal interaction
+    const terminalInput = document.getElementById('terminalInput');
+    const terminalContent = document.getElementById('terminalContent');
+    const funnyTerminal = document.getElementById('funnyTerminal');
+
+    // Terminal command handler
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const command = terminalInput.value.trim();
+        if (command) {
+          addTerminalOutput(`>_ ${command}`);
+          processTerminalCommand(command);
+          terminalInput.value = '';
+        }
+      }
     });
 
-    // Navbar scroll effect
-    let lastScroll = 0;
-    const nav = document.querySelector('nav');
+    function addTerminalOutput(text) {
+      const span = document.createElement('span');
+      span.innerHTML = text + '<br>';
+      terminalContent.appendChild(span);
+      terminalContent.scrollTop = terminalContent.scrollHeight;
+    }
 
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.pageYOffset;
+    function processTerminalCommand(command) {
+      const lowerCmd = command.toLowerCase();
 
-      if (currentScroll > lastScroll && currentScroll > 100) {
-        nav.style.transform = 'translateY(-100%)';
+      const commands = {
+        'neofetch': () => {
+          addTerminalOutput('╭─────────────────────────────────────────╮');
+          addTerminalOutput('│  ███████╗ ██████╗ ██████╗  ██████╗ ███████╗ │');
+          addTerminalOutput('│  ██╔════╝██╔═══██╗██╔══██╗██╔═══██╗██╔════╝ │');
+          addTerminalOutput('│  ███████╗██║   ██╗██████╔╝██║   ██║█████╗   │');
+          addTerminalOutput('│  ██╔════╝██║   ██╗██╔══██╗██║   ██║██╔══╝   │');
+          addTerminalOutput('│  ██║     ╚██████╔╝██║  ██║╚██████╔╝███████╗ │');
+          addTerminalOutput('│  ╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝ │');
+          addTerminalOutput('╰─────────────────────────────────────────╯');
+          addTerminalOutput('OS: Linux x86_64 | Kernel: 6.8.0-rc1');
+          addTerminalOutput('DE: Custom | WM: Tiling');
+          addTerminalOutput('DESKTOP: Sunil\'s Workstation');
+          addTerminalUpdateStats();
+        },
+        'ls': () => {
+          addTerminalOutput('bin  config  docs  projects  scripts  src');
+        },
+        'clear': () => {
+          terminalContent.innerHTML = '';
+          addTerminalOutput('>_ ');
+        },
+        'help': () => {
+          addTerminalOutput('Available commands:');
+          addTerminalOutput('  neofetch - System information display');
+          addTerminalOutput('  ls - List files in current directory');
+          addTerminalOutput('  clear - Clear terminal screen');
+          addTerminalOutput('  help - Show this help message');
+          addTerminalOutput('  about - About me info');
+        },
+        'about': () => {
+          addTerminalOutput('╭─────────────────────────────────────────╮');
+          addTerminalOutput('│  Name: Sunil                           │');
+          addTerminalOutput('│  Role: AI & Systems Developer          │');
+          addTerminalOutput('│  Expertise: Rust, Python, Android, AI  │');
+          addTerminalOutput('│  GitHub: 0556sagar                       │');
+          addTerminalOutput('│  Location: Linux Enthusiast             │');
+          addTerminalOutput('╰─────────────────────────────────────────╯');
+        },
+        'starwars': () => {
+          addTerminalOutput('⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏  Loading...');
+        },
+        'fortune': () => {
+          addTerminalOutput('┌────────────────────────────────---------┐');
+          addTerminalOutput('│  Why do programmers prefer dark mode?   │');
+          addTerminalOutput('│  Because light attracts bugs.           │');
+          addTerminalOutput('└────────────────────────────────---------┘');
+        },
+        'calculator': (cmd) => {
+          try {
+            const result = eval(cmd.replace('calculator ', ''));
+            addTerminalOutput(`= ${result}`);
+          } catch (e) {
+            addTerminalOutput('Error: Invalid expression');
+          }
+        }
+      };
+
+      if (commands[lowerCmd]) {
+        if (lowerCmd === 'calculator' && command.includes(' ')) {
+          commands['calculator'](command);
+        } else {
+          commands[lowerCmd]();
+        }
       } else {
-        nav.style.transform = 'translateY(0)';
+        addTerminalOutput(`Command not found: ${command}`);
+        addTerminalOutput('Type "help" for available commands.');
       }
+    }
 
-      lastScroll = currentScroll;
+    // Auto-running neofetch on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        processTerminalCommand('neofetch');
+      }, 1500);
     });
 
     // Counter animation for stats
@@ -1114,6 +1037,17 @@
       if (orb2) {
         orb2.style.transform = `translate(${xPercent}px, ${yPercent}px)`;
       }
+    });
+
+    // Neon glow effect on hover for feature cards
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.boxShadow = `0 0 30px rgba(0, 212, 170, 0.4)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.boxShadow = 'none';
+      });
     });
   </script>
 </body>
