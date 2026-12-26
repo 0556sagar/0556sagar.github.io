@@ -779,6 +779,18 @@
         }
       }
     }
+
+    // Boot animation timer - auto-hide after completion
+    document.addEventListener('DOMContentLoaded', () => {
+      const bootAnimation = document.getElementById('bootAnimation');
+      if (bootAnimation) {
+        setTimeout(() => {
+          bootAnimation.style.transition = 'opacity 1s ease-out, visibility 1s ease-out';
+          bootAnimation.style.opacity = '0';
+          bootAnimation.style.visibility = 'hidden';
+        }, 3000); // 3 seconds to show the boot animation
+      }
+    });
   </script>
 
   <script>
